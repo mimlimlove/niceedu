@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NICE News Hub - 로그인</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-page);
+            padding: 1rem;
+        }
+        .auth-card {
+            background: white;
+            border: var(--border-light);
+            border-radius: var(--radius-card);
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .auth-logo {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2.5rem;
+            border-bottom: var(--border-light);
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+        .input-group input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: var(--border-light);
+            border-radius: var(--radius-base);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus {
+            border-color: var(--primary);
+        }
+        .btn-auth {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: var(--radius-base);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background-color 0.2s;
+        }
+        .btn-auth:hover {
+            background-color: var(--secondary);
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <i data-lucide="shield-check"></i>
+                NICE News Hub
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login">로그인</button>
+                <button class="auth-tab" id="tab-signup">회원가입</button>
+            </div>
+
+            <!-- 로그인 폼 -->
+            <form id="login-form" class="auth-form">
+                <div class="input-group">
+                    <label for="login-id">사번</label>
+                    <input type="text" id="login-id" placeholder="사번을 입력하세요" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-name">이름</label>
+                    <input type="text" id="login-name" placeholder="이름을 입력하세요" required>
+                </div>
+                <button type="submit" class="btn-auth">로그인</button>
+            </form>
+
+            <!-- 회원가입 폼 -->
+            <form id="signup-form" class="auth-form hidden">
+                <div class="input-group">
+                    <label for="signup-id">사번</label>
+                    <input type="text" id="signup-id" placeholder="사번을 입력하세요" required>
+                </div>
+                <div class="input-group">
+                    <label for="signup-name">이름</label>
+                    <input type="text" id="signup-name" placeholder="이름을 입력하세요" required>
+                </div>
+                <div class="input-group">
+                    <label for="signup-phone">연락처</label>
+                    <input type="text" id="signup-phone" placeholder="연락처를 입력하세요">
+                </div>
+                <button type="submit" class="btn-auth">회원가입</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

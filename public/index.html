@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NICE News Hub</title>
+    <!-- 폰트, 아이콘 및 외부 라이브러리 적용 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- 날씨 티커 바 -->
+    <div class="weather-ticker-bar" id="weather-ticker">
+        <div class="ticker-content" id="weather-list">
+            <!-- 날씨 정보가 여기에 동적으로 추가됩니다 -->
+             불러오는 중...
+        </div>
+    </div>
+
+    <header class="app-header">
+            <div class="header-content">
+                <h1>NICE News Hub</h1>
+                <p>나이스평가정보 및 주요 사업영역 실시간 뉴스 모니터링</p>
+                <div id="user-info" class="user-info-bar">
+                    <span id="user-display"></span>님 환영합니다
+                    <button id="logout-btn" class="btn-logout">로그아웃</button>
+                </div>
+            </div>
+    </header>
+
+    <main class="app-container">
+        <!-- 상단 컨트롤 영역: 검색 및 카테고리 -->
+        <div class="top-controls">
+            <section class="search-container">
+                <div class="search-box-horizontal">
+                    <input type="text" id="search-input" placeholder="키워드 검색...">
+                    <button id="search-btn" class="btn-search">
+                        <i data-lucide="search" size="18"></i>
+                        검색
+                    </button>
+                </div>
+            </section>
+
+            <nav class="nav-section-horizontal">
+                <div class="nav-list-horizontal">
+                    <button class="nav-item active" data-keyword="나이스평가정보">나이스평가정보</button>
+                    <button class="nav-item" data-keyword="개인신용평가 CB">개인신용평가 (CB)</button>
+                    <button class="nav-item" data-keyword="기업정보 기업평가">기업정보사업</button>
+                    <button class="nav-item" data-keyword="데이터결합 데이터사업">데이터사업</button>
+                    <button class="nav-item" data-tab="company">기업개황</button>
+                </div>
+            </nav>
+        </div>
+
+        <div class="main-content-full">
+            <!-- 메인 콘텐츠 -->
+            <section class="content-area">
+                <!-- 공통 로딩/에러 상태 -->
+                <div id="loading" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p>정보를 불러오는 중입니다...</p>
+                </div>
+                <div id="error" class="error-state hidden">
+                    <p>정보를 불러오지 못했습니다.</p>
+                    <button id="retry-btn" class="action-btn">다시 시도</button>
+                </div>
+
+                <!-- 뉴스 섹션 -->
+                <div id="news-section">
+                    <div class="action-bar">
+                        <div class="info-banner">
+                            <i data-lucide="info" size="18"></i>
+                            <span>최근 3개월 뉴스 / 80초 자동 갱신</span>
+                        </div>
+                        <div class="action-btns">
+                            <button id="refresh-btn" class="action-btn refresh">
+                                <i data-lucide="rotate-cw" size="16"></i>
+                                새로고침
+                            </button>
+                            <button id="excel-btn" class="action-btn excel">
+                                <i data-lucide="file-spreadsheet" size="16"></i>
+                                엑셀 저장
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="news-container">
+                        <div id="news-grid" class="news-grid">
+                            <!-- 뉴스 카드가 여기에 동적으로 추가됩니다 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 기업개황 섹션 (기본 숨김) -->
+                <div id="company-section" class="hidden">
+                    <div class="company-search-card">
+                        <h2>기업개황 조회</h2>
+                        <p class="text-sm">공시대상회사의 고유번호 8자리를 입력해주세요.</p>
+                        <div class="company-input-group">
+                            <input type="text" id="corp-code-input" maxlength="8" placeholder="고유번호 8자리 입력 (예: 00126380)">
+                            <button id="corp-search-btn" class="btn-search">조회하기</button>
+                        </div>
+                    </div>
+                    <div id="company-result" class="company-result-container hidden">
+                        <!-- 상세 정보가 여기에 렌더링됩니다 -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
